@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import TypeWriter from "./components/TypeWriter";
+import SkillsSlider from "./components/SkillsSlider";
+import ExpertiseSlider from "./components/ExpertiseSlider";
 
 const navItems = [
   { id: "about", label: "About" },
@@ -40,10 +43,10 @@ function App() {
   }, []);
 
   const themeClasses = darkMode
-    ? "min-h-screen bg-[#0D1117] text-[#E6EDF3]"
-    : "min-h-screen bg-[#F6F8FA] text-[#24292F]";
+    ? "min-h-screen bg-gradient-to-b from-[#09101c] via-[#09101c] to-[#09101c] text-[#E6EDF3]"
+    : "min-h-screen bg-gradient-to-b from-white via-[#eef7ff] to-[#dbeeff] text-[#24292F]";
 
-  const cardBase = `rounded-3xl border p-8 shadow-sm transition duration-200 hover:border-[#58A6FF] ${
+  const cardBase = `rounded-3xl border p-8 shadow-[0_10px_25px_rgba(15,23,42,0.08)] transition duration-200 hover:border-[#58A6FF] hover:shadow-[0_20px_60px_rgba(56,139,253,0.25)] ${
     darkMode
       ? "bg-[#161B22] border-[#30363D]"
       : "bg-white border-[#D0D7DE]"
@@ -152,8 +155,8 @@ function App() {
       <nav
         className={`sticky top-0 z-50 border-b backdrop-blur ${
           darkMode
-            ? "bg-[#0D1117]/95 border-[#30363D]"
-            : "bg-white/95 border-[#D0D7DE]"
+            ? "bg-[#0D1117]/75 border-[#30363D]"
+            : "bg-white/75 border-[#D0D7DE]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -221,9 +224,7 @@ function App() {
               <span className="inline-flex items-center gap-2 rounded-full bg-[#0969DA] px-4 py-2 text-sm font-semibold text-white">
                 QA Automation & ERP Testing
               </span>
-              <h1 className="mt-8 text-5xl font-black tracking-tight lg:text-6xl">
-                Build reliable software with quality-first testing.
-              </h1>
+              <TypeWriter />
               <p className="mt-6 max-w-2xl text-lg leading-8 text-[#8B949E]">
                 Results-driven QA engineer specializing in Selenium automation, ERP validation, SQL checks, and Agile team collaboration.
                 I help engineering teams ship stable applications with confidence.
@@ -310,41 +311,7 @@ function App() {
               <h2 className="text-3xl font-bold">Technical Skills</h2>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-4">
-              {[
-                {
-                  title: "Automation",
-                  items: ["Selenium WebDriver", "Java", "Test Automation", "Regression Testing"],
-                },
-                {
-                  title: "Manual Testing",
-                  items: ["Functional Testing", "Smoke Testing", "Regression Testing", "UAT Testing"],
-                },
-                {
-                  title: "Database",
-                  items: ["SQL Server", "Data Validation", "Stored Procedures", "Query Analysis"],
-                },
-                {
-                  title: "Tools",
-                  items: ["GitHub", "Git", "Jira", "ERP Systems"],
-                },
-              ].map((skill) => (
-                <motion.div
-                  key={skill.title}
-                  className={cardBase}
-                  style={{ perspective: 1500 }}
-                  whileHover={hover3d.whileHover}
-                  transition={hover3d.transition}
-                >
-                  <h3 className="mb-4 text-xl font-semibold">{skill.title}</h3>
-                  <ul className="space-y-2 text-[#8B949E]">
-                    {skill.items.map((item) => (
-                      <li key={item}>• {item}</li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
-            </div>
+            <SkillsSlider cardBase={cardBase} hover3d={hover3d} />
           </motion.div>
         </section>
 
@@ -397,37 +364,7 @@ function App() {
               <h2 className="text-3xl font-bold">Areas of Expertise</h2>
             </div>
 
-            <div className="grid gap-6 xl:grid-cols-4">
-              {[
-                {
-                  title: "Prompt Engineering",
-                  description: "Crafting precise prompts for AI-driven test scenario generation and automation workflows.",
-                },
-                {
-                  title: "Automation Strategy",
-                  description: "Designing stable Selenium and Java test frameworks for long-term quality assurance.",
-                },
-                {
-                  title: "ERP Validation",
-                  description: "Testing end-to-end business processes across inventory, finance, and supply chain systems.",
-                },
-                {
-                  title: "Quality Engineering",
-                  description: "Applying test design, data validation, and risk-based testing to reduce production defects.",
-                },
-              ].map((item) => (
-                <motion.div
-                  key={item.title}
-                  className={cardBase}
-                  style={{ perspective: 1500 }}
-                  whileHover={hover3d.whileHover}
-                  transition={hover3d.transition}
-                >
-                  <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
-                  <p className="text-[#8B949E] leading-7">{item.description}</p>
-                </motion.div>
-              ))}
-            </div>
+            <ExpertiseSlider cardBase={cardBase} hover3d={hover3d} />
           </motion.div>
         </section>
 
@@ -489,14 +426,14 @@ function App() {
           >
             <div className="mb-10 flex items-center gap-4 text-[#58A6FF]">
               <span className="h-1 w-16 rounded-full bg-[#58A6FF]" />
-              <h2 className="text-3xl font-bold">Featured Projects</h2>
+              <h2 className="text-3xl font-bold">Projects</h2>
             </div>
 
             <div className="grid gap-8 lg:grid-cols-2 xl:grid-cols-3">
               {featuredProjects.map((project) => (
                 <motion.div
                   key={project.title}
-                  className={`${cardBase} group hover:border-[#58A6FF] hover:shadow-xl`}
+                  className={`${cardBase} group`}
                   style={{ perspective: 1500 }}
                   whileHover={hover3d.whileHover}
                   transition={hover3d.transition}
@@ -674,6 +611,15 @@ function App() {
                     <strong>GitHub:</strong><br />
                     github.com/Fahadhussain003
                   </p>
+                  <a
+                    href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    data-tooltip="Open my LinkedIn profile"
+                    className="inline-flex items-center justify-center rounded-full bg-[#0A66C2] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0960B8]"
+                  >
+                    LinkedIn Profile
+                  </a>
                 </div>
               </motion.div>
 
